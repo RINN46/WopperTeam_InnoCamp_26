@@ -69,3 +69,21 @@ async def reg(login: str, password: str, email: str, name: str, clock: int, tags
         return {"OK": False, "id": 0}
     return {"OK": True, "id": first_id()}
 
+def check_name(name):
+    if len(name) < 6 or len(name) > 200:
+        return False
+
+    words = name.split()
+
+    if len(words) == 0:
+        return False
+
+    for word in words:
+        if not ('А' <= word[0] <= 'Я'):
+            return False
+
+        for char in word[1:]:
+            if not ('а' <= char <= 'я'):
+                return False
+
+    return True

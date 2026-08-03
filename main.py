@@ -103,3 +103,26 @@ def check_name(name):
                 return False
 
     return True
+def check_city(city):
+     if len(city) < 2 or len(city) > 75:
+            return False
+    
+        has_lower = False
+        has_upper = False
+        has_digit = False
+        has_symbol = False
+    
+        for char in password:
+            if 'a' <= char <= 'z':
+                has_lower = True
+            elif 'A' <= char <= 'Z':
+                has_upper = True
+            elif '0' <= char <= '9':
+                has_digit = True
+            elif char in symbols:
+                has_symbol = True
+            else:
+                return False
+    
+        return has_lower and has_upper and has_digit and has_symbol
+    

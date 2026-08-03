@@ -6,11 +6,13 @@ from starlette.templating import Jinja2Templates
 users = []
 
 class User:
-    def init_user(self, login: str, password: str, ID1: int):
-        self.login = login
-        self.password = password
-        self.id = ID1
-
+    def init_user(self):
+        self.login = ""
+        self.password = ""
+        self.email = ""
+        self.name = ""
+        self.city = ""
+        self.id = 0
 app = fastapi.FastAPI()
 templates = Jinja2Templates(directory="Front_end")
 
@@ -73,17 +75,29 @@ def check_email(email):
     return False
 
 @app.post("/reg")
-async def reg(login: str, password: str, email: str, name: str, clock: int, tags: str, biography: str,
+async def reg(login: str, password: str, email: str, name: str, city: str, clock: int, tags: str, biography: str,
               notification: int, confirm: bool):
+    u = User()
     if not check_login(login):
         return {"OK": False, "id": 0}
+    u.login = login
     if not check_password(password):
         return {"OK": False, "id": 0}
+    u.password = password
     if not check_email(email):
         return {"OK": False, "id": 0}
+    u.email = email
     if not check_name(name):
         return {"OK": False, "id": 0}
-    return {"OK": True, "id": first_id()}
+    u.name = name
+    if not check_city(city):
+        return {"OK": False, "id": 0}
+    u.city = city
+
+    ID = first_id()
+    u.id = ID
+    users.append(u)
+    return {"OK": True, "id": ID}
 
 def check_name(name):
     if len(name) < 6 or len(name) > 200:
@@ -104,25 +118,45 @@ def check_name(name):
 
     return True
 def check_city(city):
-     if len(city) < 2 or len(city) > 75:
+    if len(city) < 2 or len(city) > 75:
+        return False
+    
+    has_lower = False
+    has_upper = False
+    has_digit = False
+    has_symbol = False
+
+    for char in password:
+        if 'a' <= char <= 'z':
+            has_lower = True
+        elif 'A' <= char <= 'Z':
+            has_upper = True
+        elif '0' <= char <= '9':
+            has_digit = True
+        elif char in symbols:
+            has_symbol = True
+        else:
             return False
+
+    return has_lower and has_upper and has_digit and has_symbol
     
-        has_lower = False
-        has_upper = False
-        has_digit = False
-        has_symbol = False
-    
-        for char in password:
-            if 'a' <= char <= 'z':
-                has_lower = True
-            elif 'A' <= char <= 'Z':
-                has_upper = True
-            elif '0' <= char <= '9':
-                has_digit = True
-            elif char in symbols:
-                has_symbol = True
+
+@app.post("/login")
+async def login(login: str, password: str):
+    for u in users:
+        if u.login == login:
+            if u.password == password:
+                return {
+                    "OK": True,
+                    "id": u.id
+                }
             else:
-                return False
-    
-        return has_lower and has_upper and has_digit and has_symbol
-    
+                return {
+                    "OK": False,
+                    "id": 0
+                }
+
+    return {
+        "OK": False,
+        "id": 0
+    }

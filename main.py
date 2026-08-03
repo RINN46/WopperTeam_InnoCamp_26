@@ -120,6 +120,9 @@ def check_name(name):
 def check_city(city):
     if len(city) < 2 or len(city) > 75:
         return False
+
+    if city[0].isLower():
+        return False 
     
     has_lower = False
     has_upper = False
@@ -160,3 +163,12 @@ async def login(login: str, password: str):
         "OK": False,
         "id": 0
     }
+def check_bio(bio):
+    if bio < 100 or bio > 750:
+        return False
+
+def check_tag(tag):
+    a = split(',')
+    if len(a) > 1
+    return False
+    

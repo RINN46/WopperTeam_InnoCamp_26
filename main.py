@@ -60,12 +60,28 @@ def check_password(password):
 
     return has_lower and has_upper and has_digit and has_symbol
 
+def check_email(email):
+    if len(email) < 3 or len(email) > 100:
+        return False
+
+    if "@" not in email:
+        return False
+
+    if email.endswith(".com") or email.endswith(".ru") or email.endswith(".university"):
+        return True
+
+    return False
+
 @app.post("/reg")
 async def reg(login: str, password: str, email: str, name: str, clock: int, tags: str, biography: str,
               notification: int, confirm: bool):
     if not check_login(login):
         return {"OK": False, "id": 0}
     if not check_password(password):
+        return {"OK": False, "id": 0}
+    if not check_email(email):
+        return {"OK": False, "id": 0}
+    if not check_nickname(name):
         return {"OK": False, "id": 0}
     return {"OK": True, "id": first_id()}
 

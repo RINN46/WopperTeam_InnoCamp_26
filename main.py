@@ -6,10 +6,10 @@ from starlette.templating import Jinja2Templates
 users = []
 
 class User:
-    def init_user(self, login: str, password: str, ID: int):
+    def init_user(self, login: str, password: str, ID1: int):
         self.login = login
         self.password = password
-        self.id = ID
+        self.id = ID1
 
 app = fastapi.FastAPI()
 templates = Jinja2Templates(directory="Front_end")

@@ -35,6 +35,43 @@ def first_id():
         a += 1
     return a
 
+def check_password(password):
+    symbols = "!@#$%^*(),[]{}"
+
+    if len(password) < 10 or len(password) > 50:
+        return False
+
+    has_lower = False
+    has_upper = False
+    has_digit = False
+    has_symbol = False
+
+    for char in password:
+        if 'a' <= char <= 'z':
+            has_lower = True
+        elif 'A' <= char <= 'Z':
+            has_upper = True
+        elif '0' <= char <= '9':
+            has_digit = True
+        elif char in symbols:
+            has_symbol = True
+        else:
+            return False
+
+    return has_lower and has_upper and has_digit and has_symbol
+
+def check_email(email):
+    if len(email) < 3 or len(email) > 100:
+        return False
+
+    if "@" not in email:
+        return False
+
+    if email.endswith(".com") or email.endswith(".ru") or email.endswith(".university"):
+        return True
+
+    return False
+
 @app.post("/reg")
 async def reg(login: str, password: str, email: str, name: str, clock: int, tags: str, biography: str,
               notification: int, confirm: bool):
@@ -42,5 +79,27 @@ async def reg(login: str, password: str, email: str, name: str, clock: int, tags
         return {"OK": False, "id": 0}
     if not check_password(password):
         return {"OK": False, "id": 0}
+    if not check_email(email):
+        return {"OK": False, "id": 0}
+    if not check_name(name):
+        return {"OK": False, "id": 0}
     return {"OK": True, "id": first_id()}
 
+def check_name(name):
+    if len(name) < 6 or len(name) > 200:
+        return False
+
+    words = name.split()
+
+    if len(words) == 0:
+        return False
+
+    for word in words:
+        if not ('А' <= word[0] <= 'Я'):
+            return False
+
+        for char in word[1:]:
+            if not ('а' <= char <= 'я'):
+                return False
+
+    return True

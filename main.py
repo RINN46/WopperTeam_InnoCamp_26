@@ -117,3 +117,23 @@ def check_name(name):
                 return False
 
     return True
+
+@app.post("/login")
+async def login(login: str, password: str):
+    for u in users:
+        if u.login == login:
+            if u.password == password:
+                return {
+                    "OK": True,
+                    "id": u.id
+                }
+            else:
+                return {
+                    "OK": False,
+                    "id": 0
+                }
+
+    return {
+        "OK": False,
+        "id": 0
+    }

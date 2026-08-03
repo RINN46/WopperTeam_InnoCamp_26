@@ -35,6 +35,31 @@ def first_id():
         a += 1
     return a
 
+def check_password(password):
+    symbols = "!@#$%^*(),[]{}"
+
+    if len(password) < 10 or len(password) > 50:
+        return False
+
+    has_lower = False
+    has_upper = False
+    has_digit = False
+    has_symbol = False
+
+    for char in password:
+        if 'a' <= char <= 'z':
+            has_lower = True
+        elif 'A' <= char <= 'Z':
+            has_upper = True
+        elif '0' <= char <= '9':
+            has_digit = True
+        elif char in symbols:
+            has_symbol = True
+        else:
+            return False
+
+    return has_lower and has_upper and has_digit and has_symbol
+
 @app.post("/reg")
 async def reg(login: str, password: str, email: str, name: str, clock: int, tags: str, biography: str,
               notification: int, confirm: bool):

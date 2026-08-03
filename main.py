@@ -81,7 +81,7 @@ async def reg(login: str, password: str, email: str, name: str, clock: int, tags
         return {"OK": False, "id": 0}
     if not check_email(email):
         return {"OK": False, "id": 0}
-    if not check_nickname(name):
+    if not check_name(name):
         return {"OK": False, "id": 0}
     return {"OK": True, "id": first_id()}
 
